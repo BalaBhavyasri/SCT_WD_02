@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TimeKeeper Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Animated Background -->
+
+<div class="background">
+
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+
+</div>
+
+<!-- Main Container -->
+
+<div class="container">
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="logo">
+
+<i class="fa-solid fa-stopwatch"></i>
+
+<div>
+
+<h1>TimeKeeper <span>Pro</span></h1>
+
+<p>Professional Stopwatch Dashboard</p>
+
+</div>
+
+</div>
+
+<div class="header-right">
+
+<div class="status">
+
+<span class="dot"></span>
+
+<span id="statusText">Ready</span>
+
+</div>
+
+<button id="themeBtn" class="theme-btn">
+
+<i class="fa-solid fa-moon"></i>
+
+</button>
+
+</div>
+
+</header>
+
+<!-- ================= VIEW SELECTOR ================= -->
+
+<div class="view-selector">
+
+<button class="view-btn active" data-view="desktop">
+
+<i class="fa-solid fa-desktop"></i>
+
+Desktop
+
+</button>
+
+<button class="view-btn" data-view="tablet">
+
+<i class="fa-solid fa-tablet-screen-button"></i>
+
+Tablet
+
+</button>
+
+<button class="view-btn" data-view="mobile">
+
+<i class="fa-solid fa-mobile-screen-button"></i>
+
+Mobile
+
+</button>
+
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+
+<div id="dashboard" class="dashboard desktop">
+
+<!-- LEFT PANEL -->
+
+<section class="left-panel">
+
+<div class="clock-card">
+
+<h2>
+
+<i class="fa-regular fa-clock"></i>
+
+STOPWATCH
+
+</h2>
+
+<div class="digital-clock">
+
+<div class="time-box">
+
+<span id="hours">00</span>
+
+<small>Hours</small>
+
+</div>
+
+<div class="separator">:</div>
+
+<div class="time-box">
+
+<span id="minutes">00</span>
+
+<small>Minutes</small>
+
+</div>
+
+<div class="separator">:</div>
+
+<div class="time-box">
+
+<span id="seconds">00</span>
+
+<small>Seconds</small>
+
+</div>
+
+<div class="separator">:</div>
+
+<div class="time-box milli">
+
+<span id="milliseconds">000</span>
+
+<small>MS</small>
+
+</div>
+
+</div>
+
+<!-- Controls -->
+
+<div class="controls">
+
+<button id="start" class="start">
+
+<i class="fa-solid fa-play"></i>
+
+Start
+
+</button>
+
+<button id="pause" class="pause">
+
+<i class="fa-solid fa-pause"></i>
+
+Pause
+
+</button>
+
+<button id="lap" class="lap">
+
+<i class="fa-solid fa-flag-checkered"></i>
+
+Lap
+
+</button>
+
+<button id="reset" class="reset">
+
+<i class="fa-solid fa-rotate-left"></i>
+
+Reset
+
+</button>
+
+</div>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="stats">
+
+<div class="stat-card">
+
+<h3 id="lapCount">0</h3>
+
+<p>Total Laps</p>
+
+</div>
+
+<div class="stat-card">
+
+<h3 id="bestLap">--</h3>
+
+<p>Fastest</p>
+
+</div>
+
+<div class="stat-card">
+
+<h3 id="latestLap">--</h3>
+
+<p>Latest</p>
+
+</div>
+
+</div>
+
+</section>
+<!-- ================= RIGHT PANEL ================= -->
+
+<section class="right-panel">
+
+<div class="lap-card">
+
+<h2>
+
+<i class="fa-solid fa-trophy"></i>
+
+Lap History
+
+</h2>
+
+<ul id="lapList">
+
+<li class="empty">
+
+<i class="fa-solid fa-stopwatch"></i>
+
+No laps recorded yet
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="activity-card">
+
+<h2>
+
+<i class="fa-solid fa-chart-line"></i>
+
+Session
+
+</h2>
+
+<div class="activity-item">
+
+<span>Status</span>
+
+<strong id="sessionStatus">Waiting</strong>
+
+</div>
+
+<div class="activity-item">
+
+<span>Elapsed</span>
+
+<strong id="elapsedTime">00:00:00.000</strong>
+
+</div>
+
+<div class="activity-item">
+
+<span>Current View</span>
+
+<strong id="currentView">Desktop</strong>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- ================= SHORTCUTS ================= -->
+
+<div class="shortcuts">
+
+<div>
+
+<i class="fa-solid fa-keyboard"></i>
+
+Keyboard Shortcuts
+
+</div>
+
+<div class="keys">
+
+<span><kbd>S</kbd> Start</span>
+
+<span><kbd>P</kbd> Pause</span>
+
+<span><kbd>L</kbd> Lap</span>
+
+<span><kbd>R</kbd> Reset</span>
+
+</div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<p>
+
+© 2026 TimeKeeper Pro
+
+</p>
+
+<p>
+
+Responsive Stopwatch Dashboard
+
+</p>
+
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
